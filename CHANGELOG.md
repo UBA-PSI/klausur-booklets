@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.4] - 2026-12-26
+
+- [FIXED] **MBZ Modifier: crafted backups could touch files outside the working folder**: A specially crafted `.mbz` file could use a chain of symbolic links to empty a file outside the temporary folder while it was being modified. Such archives are now rejected with an error message (tar 8.1.10). Backups exported by Moodle are not affected. If you open `.mbz` files from other people, please update.
+- [IMPROVED] **Security updates**: Electron 44.13.3 with Chromium 152.0.7977.169 and Node.js 24.24.0. The shipped dependencies have no known vulnerabilities at release time.
+
 ## [1.9.3] - 2026-10-30
 
 - [IMPROVED] **Security updates**: Electron 44.10.0 with Chromium 152.0.7977.169 and Node.js 24.22.1. This Node.js version contains the security fixes of October 21, including the Brotli decoder fix (CVE-2026-111497). The Booklet Tool does not decode Brotli data and makes no network requests, so it was not exposed in practice. The shipped dependencies have no known vulnerabilities at release time.
